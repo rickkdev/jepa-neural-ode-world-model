@@ -1,2 +1,46 @@
-# jepa-neural-ode-world-model
-Hands-on PyTorch notebook series: JEPA video encoder + Neural ODE latent world model with gradient-based planning
+# JEPA + Neural ODE world model
+
+Build a small world model in three CPU-friendly PyTorch notebooks. The world is
+a pendulum, but the model starts with video, not the simulator's coordinates.
+
+A **Joint-Embedding Predictive Architecture (JEPA)** learns to predict a
+representation of future observations rather than reconstructing their pixels.
+A **Neural ODE** learns how that representation changes continuously in time.
+Once the dynamics also depend on actions, we can try candidate actions in the
+model before applying them in the simulator.
+
+| Part | Notebook | Exercise |
+| --- | --- | --- |
+| 1 · Dec 20 | [JEPA video encoder](01-jepa-video-encoder/01_jepa_video_encoder.ipynb) | Render pendulum clips, predict future embeddings with a moving-average target, and linearly probe the encoder for angle and angular velocity. |
+| 2 · Dec 22 | Continuous-time latent predictor (upcoming) | Replace the fixed-horizon predictor with a Neural ODE in latent space. |
+| 3 · Dec 24 | Action-conditioned dynamics and planning (upcoming) | Give the latent ODE a control input and plan actions by differentiating through its rollout. |
+
+Part 1 generates its own data; no GPU or external dataset is needed. See
+[`pendulum.py`](01-jepa-video-encoder/pendulum.py) for the simulation and
+rendering and [`jepa.py`](01-jepa-video-encoder/jepa.py) for the model and probe.
+For a hands-on introduction to ODE solvers and learned dynamics, see
+[Neural ODEs from Scratch](https://github.com/rickkdev/neural-odes-from-scratch).
+
+## Run locally
+
+From the repository root, with Python 3.10+:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+# Linux CPU-only PyTorch; on other platforms use pytorch.org's instructions.
+python -m pip install "torch>=2.2,<3" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+cd 01-jepa-video-encoder
+jupyter lab
+```
+
+The notebook includes the executed outputs. To reproduce them and run the
+tests, run these commands from `01-jepa-video-encoder/`:
+
+```sh
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 01_jepa_video_encoder.ipynb
+python -m pytest -q
+```
+
+See the [saved test results](01-jepa-video-encoder/test-results.txt).
