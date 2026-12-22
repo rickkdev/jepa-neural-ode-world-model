@@ -12,12 +12,14 @@ model before applying them in the simulator.
 | Part | Notebook | Exercise |
 | --- | --- | --- |
 | 1 · Dec 20 | [JEPA video encoder](01-jepa-video-encoder/01_jepa_video_encoder.ipynb) | Render pendulum clips, predict future embeddings with a moving-average target, and linearly probe the encoder for angle and angular velocity. |
-| 2 · Dec 22 | Continuous-time latent predictor (upcoming) | Replace the fixed-horizon predictor with a Neural ODE in latent space. |
+| 2 · Dec 22 | [Continuous-time Neural ODE predictor](02-continuous-time-predictor/02_continuous_time_predictor.ipynb) | Freeze the video encoder and compare a latent Neural ODE with a discrete MLP on uneven timestamps and long rollouts. |
 | 3 · Dec 24 | Action-conditioned dynamics and planning (upcoming) | Give the latent ODE a control input and plan actions by differentiating through its rollout. |
 
-Part 1 generates its own data; no GPU or external dataset is needed. See
+Parts 1 and 2 generate their own data; no GPU or external dataset is needed. See
 [`pendulum.py`](01-jepa-video-encoder/pendulum.py) for the simulation and
 rendering and [`jepa.py`](01-jepa-video-encoder/jepa.py) for the model and probe.
+See the [Part 2 README](02-continuous-time-predictor/README.md) for reproduction
+commands and the predictor comparison.
 For a hands-on introduction to ODE solvers and learned dynamics, see
 [Neural ODEs from Scratch](https://github.com/rickkdev/neural-odes-from-scratch).
 
@@ -35,7 +37,7 @@ cd 01-jepa-video-encoder
 jupyter lab
 ```
 
-The notebook includes the executed outputs. To reproduce them and run the
+Both notebooks include their executed outputs. To reproduce Part 1 and run its
 tests, run these commands from `01-jepa-video-encoder/`:
 
 ```sh
