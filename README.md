@@ -26,6 +26,13 @@ forecast and planning comparisons.
 For a hands-on introduction to ODE solvers and learned dynamics, see
 [Neural ODEs from Scratch](https://github.com/rickkdev/neural-odes-from-scratch).
 
+## Follow-up project
+
+[Does knowing gravity improve a forecast from video?](04-physics-aware-forecasting/)
+Compare two Neural ODEs using the same frozen JEPA encoder. Limit the
+labelled trajectories available to learn acceleration, then check whether
+supplying the gravity term helps over four seconds without new observations.
+
 ## Run locally
 
 From the repository root, with Python 3.10+:
