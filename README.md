@@ -13,13 +13,16 @@ model before applying them in the simulator.
 | --- | --- | --- |
 | 1 · Dec 20 | [JEPA video encoder](01-jepa-video-encoder/01_jepa_video_encoder.ipynb) | Render pendulum clips, predict future embeddings with a moving-average target, and linearly probe the encoder for angle and angular velocity. |
 | 2 · Dec 22 | [Continuous-time Neural ODE predictor](02-continuous-time-predictor/02_continuous_time_predictor.ipynb) | Freeze the video encoder and compare a latent Neural ODE with a discrete MLP on uneven timestamps and long rollouts. |
-| 3 · Dec 24 | Action-conditioned dynamics and planning (upcoming) | Give the latent ODE a control input and plan actions by differentiating through its rollout. |
+| 3 · Dec 24 | [Action-conditioned latent ODE and gradient-based planning](03-action-conditioned-planning/03_action_conditioned_planning.ipynb) | Give the latent ODE a torque input, plan actions by differentiating through its rollout, and compare with random shooting in the simulator. |
 
-Parts 1 and 2 generate their own data; no GPU or external dataset is needed. See
+**The three-part series is complete.** All notebooks generate their own data;
+no GPU or external dataset is needed. See
 [`pendulum.py`](01-jepa-video-encoder/pendulum.py) for the simulation and
 rendering and [`jepa.py`](01-jepa-video-encoder/jepa.py) for the model and probe.
 See the [Part 2 README](02-continuous-time-predictor/README.md) for reproduction
-commands and the predictor comparison.
+commands and the predictor comparison, and the
+[Part 3 README](03-action-conditioned-planning/README.md) for the controlled
+forecast and planning comparisons.
 For a hands-on introduction to ODE solvers and learned dynamics, see
 [Neural ODEs from Scratch](https://github.com/rickkdev/neural-odes-from-scratch).
 
@@ -37,7 +40,7 @@ cd 01-jepa-video-encoder
 jupyter lab
 ```
 
-Both notebooks include their executed outputs. To reproduce Part 1 and run its
+All three notebooks include their executed outputs. To reproduce Part 1 and run its
 tests, run these commands from `01-jepa-video-encoder/`:
 
 ```sh
